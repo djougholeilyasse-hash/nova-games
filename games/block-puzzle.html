@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA GAMES - Block Puzzle</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#8995ff}
+.game{max-width:440px;margin:20px auto;background:#171f36;padding:18px;border-radius:18px}
+#board{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:360px;margin:20px auto}
+.cell{aspect-ratio:1;background:#27324e;border-radius:5px;cursor:pointer}
+.cell.filled{background:#8290ff}
+.cell.preview{background:#a9b2ff}
+.pieces{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.piece{background:#27324e;border:2px solid transparent;border-radius:10px;padding:10px;cursor:pointer;min-width:90px;color:white}
+.piece.selected{border-color:#8995ff;background:#354477}
+.mini{display:grid;gap:3px;justify-content:center;margin:8px auto}
+.mini span{width:17px;height:17px;background:#8290ff;border-radius:3px}
+button{border:0;border-radius:9px;padding:12px 20px;background:#6878f5;color:white;font-weight:bold;cursor:pointer;margin:8px}
+#message{color:#c3caff;min-height:24px}
+</style>
+</head>
+<body>
+<h1>🧩 NOVA BLOCK PUZZLE</h1>
+<p>Choose a shape, then choose where to place it.</p>
+<div class="game">
+<h2>Score: <span id="score">0</span></h2>
+<div id="board"></div>
+<p id="message">Select a shape to start!</p>
+<h3>Choose your blocks</h3>
+<div class="pieces" id="pieces"></div>
+<button onclick="restart()">Restart Game</button>
+</div>
+<script>
+const N=8;
+let grid=[],score=0,shapes=[],selected=-1;
+const allShapes=[
+[[0,0]],
+[[0,0],[0,1]],
+[[0,0],[1,0]],
+[[0,0],[0,1],[1,0],[1,1]],
+[[0,0],[0,1],[0,2]],
+[[0,0],[1,0],[2,0]],
+[[0,0],[0,1],[0,2],[1,2]],
+[[0,0],[1,0],[1,1],[2,1]],
+[[0,0],[0,1],[0,2],[0,3]]
+];
+const board=document.getElementById('board');
+function restart(){
+grid=Array.from({length:N},()=>Array(N).fill(0));
+score=0;selected=-1;
+document.getElementById('score').textContent=score;
+document.getElementById('message').textContent='Select a shape to start!';
+newPieces();draw();
+}
+function newPieces(){
+shapes=Array.from({length:3},()=>allShapes[Math.floor(Math.random()*allShapes.length)]);
+selected=-1;drawPieces();
+}
+function drawPieces(){
+const box=document.getElementById('pieces');box.innerHTML='';
+shapes.forEach((shape,i)=>{
+const b=document.createElement('button');
+b.className='piece'+(selected===i?' selected':'');
+const maxX=Math.max(...shape.map(p=>p[1]))+1;
+const maxY=Math.max(...shape.map(p=>p[0]))+1;
+const mini=document.createElement('div');mini.className='mini';
+mini.style.gridTemplateColumns=`repeat(${maxX},17px)`;
+for(let y=0;y<maxY;y++)for(let x=0;x<maxX;x++){
+const s=document.createElement('span');
+s.style.visibility=shape.some(p=>p[0]===y&&p[1]===x)?'visible':'hidden';
+mini.appendChild(s);
+}
+b.appendChild(mini);
+b.onclick=()=>{selected=i;drawPieces();document.getElementById('message').textContent='Now choose a starting square.'};
+box.appendChild(b);
+});
+}
+function draw(){
+board.innerHTML='';
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+const c=document.createElement('div');
+c.className='cell'+(grid[y][x]?' filled':'');
+c.onclick=()=>place(y,x);
+board.appendChild(c);
+}
+}
+function place(y,x){
+if(selected<0){document.getElementById('message').textContent='Choose a shape first!';return}
+const shape=shapes[selected];
+if(!shape.every(([dy,dx])=>y+dy<N&&x+dx<N&&!grid[y+dy][x+dx])){
+document.getElementById('message').textContent='That shape does not fit there. Try another spot.';
+return;
+}
+shape.forEach(([dy,dx])=>grid[y+dy][x+dx]=1);
+score+=shape.length;
+let rows=[],cols=[];
+for(let r=0;r<N;r++)if(grid[r].every(v=>v))rows.push(r);
+for(let c=0;c<N;c++)if(grid.every(row=>row[c]))cols.push(c);
+rows.forEach(r=>grid[r].fill(0));
+cols.forEach(c=>grid.forEach(row=>row[c]=0));
+score+=(rows.length+cols.length)*10;
+document.getElementById('score').textContent=score;
+shapes[selected]=null;selected=-1;
+if(shapes.every(s=>s===null))newPieces();
+else drawPieces();
+draw();
+if(!hasMove())document.getElementById('message').textContent='Game over! Press Restart to play again.';
+else document.getElementById('message').textContent='Nice move! Keep going.';
+}
+function hasMove(){
+return shapes.some(shape=>shape&&shape.some(()=>true)&&grid.some((row,y)=>row.some((v,x)=>shape.every(([dy,dx])=>y+dy<N&&x+dx<N&&!grid[y+dy][x+dx]))));
+}
+restart();
+</script>
+</body>
+</html>
