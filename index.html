@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA GAMES - Free Online Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;background:#111a30}
+.logo{font-size:27px;font-weight:900;color:#7c8cff}
+.logo span{color:#fff}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+.hero{text-align:center;padding:75px 20px 55px;background:linear-gradient(135deg,#17234a,#101326)}
+.hero h1{font-size:48px;margin:0 0 15px}
+.hero h1 span{color:#8794ff}
+.hero p{color:#c1c8dd;font-size:17px}
+.search{margin:20px auto;padding:14px;width:min(90%,400px);border-radius:25px;border:1px solid #465078;background:#0b1020;color:white}
+main{max-width:1100px;margin:40px auto;padding:0 20px}
+.section-title{font-size:25px;margin-bottom:22px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.game{background:#171f36;border:1px solid #293454;border-radius:18px;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-5px);border-color:#8290ff}
+.art{height:145px;display:grid;place-items:center;font-size:65px;background:linear-gradient(135deg,#263b72,#442c70)}
+.info{padding:17px}
+.info h3{margin:0 0 8px}
+.info p{color:#aeb8d0;font-size:13px}
+.play{display:block;text-align:center;background:#6878f5;color:white;text-decoration:none;padding:11px;border-radius:9px;margin-top:14px;font-weight:bold}
+footer{text-align:center;padding:35px;color:#929bb3;margin-top:40px;border-top:1px solid #202b46}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NOVA <span>GAMES</span></div>
+<nav><a href="#">Home</a><a href="#games">Games</a></nav>
+</header>
+<section class="hero">
+<h1>PLAY. <span>HAVE FUN.</span></h1>
+<p>Discover free online games. Play anytime, anywhere!</p>
+<input class="search" id="search" placeholder="🔎 Search for a game..." oninput="filterGames()">
+</section>
+<main id="games">
+<h2 class="section-title">🔥 Popular Games</h2>
+<div class="games" id="gameList">
+<div class="game" data-name="block puzzle">
+<div class="art">🧩</div><div class="info"><h3>Block Puzzle</h3><p>Fit the blocks and beat your high score.</p><a class="play" href="games/block-puzzle.html">PLAY NOW</a></div>
+</div>
+<div class="game" data-name="2048">
+<div class="art">🔢</div><div class="info"><h3>2048</h3><p>Merge numbers to reach 2048.</p><a class="play" href="games/2048.html">PLAY NOW</a></div>
+</div>
+<div class="game" data-name="number merge">
+<div class="art">💎</div><div class="info"><h3>Number Merge</h3><p>Combine matching numbers and grow.</p><a class="play" href="games/number-merge.html">PLAY NOW</a></div>
+</div>
+<div class="game" data-name="memory game">
+<div class="art">🧠</div><div class="info"><h3>Memory Game</h3><p>Test your memory and match the cards.</p><a class="play" href="games/memory.html">PLAY NOW</a></div>
+</div>
+<div class="game" data-name="tic tac toe">
+<div class="art">⭕</div><div class="info"><h3>Tic Tac Toe</h3><p>Challenge yourself in this classic game.</p><a class="play" href="games/tic-tac-toe.html">PLAY NOW</a></div>
+</div>
+</div>
+</main>
+<footer>© 2026 NOVA GAMES · Free online games for everyone.</footer>
+<script>
+function filterGames(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.game').forEach(card=>{
+card.style.display=card.dataset.name.includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
